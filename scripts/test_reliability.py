@@ -21,6 +21,7 @@ class Evidence(unittest.TestCase):
     def test_missing_is_not_pass(self):
         table, failed = r.report(self.manifest, lambda *_: None)
         self.assertEqual(table.count("Unverified"), 7)
+        self.assertIn("docs/image-observations.md", table)
         self.assertFalse(failed)
         self.assertNotIn("Passed", table)
 
