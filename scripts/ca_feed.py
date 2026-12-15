@@ -54,8 +54,27 @@ def clean(value):
     return " ".join(re.sub(r"<br\s*/?>", " ", html.unescape(value), flags=re.I).split())
 
 
+def prose(value):
+    # CA removes angle brackets from literal placeholders such as <lan>.
+    return clean(value).translate(str.maketrans("", "", "<>"))
+
+
+def linked_xml_matches(path, root):
+    url = f"https://raw.githubusercontent.com/wgross19/awesome-unraid/main/{path.name}"
+    if root.findtext("TemplateURL") != url or not clean(root.findtext("Changes")):
+        return False
+    with urlopen(url, timeout=20) as response:
+        return (
+            response.geturl() == url
+            and response.read(1024 * 1024 + 1) == path.read_bytes()
+        )
+
+
 def attributes(fields):
-    return sorted(tuple(clean(field.get(k)) for k in ATTRS) for field in fields)
+    return sorted(
+        tuple((prose if k == "Description" else clean)(field.get(k)) for k in ATTRS)
+        for field in fields
+    )
 
 
 def observe(root, feed, now):
@@ -93,34 +112,15 @@ def observe(root, feed, now):
     ):
         expected = clean(root.findtext(key))
         actual = clean(app.get(key))
+        if key == "Changes" and key not in app:
+            continue
+        if key == "Overview":
+            expected, actual = prose(expected), prose(actual)
         if key == "Repository":
             expected = expected.removesuffix(":latest")
             actual = actual.removesuffix(":latest")
         if not expected or expected != actual:
             diffs.append(key)
-            print(
-                "Comparison",
-                key,
-                "expected length",
-                len(expected),
-                "served length",
-                len(actual),
-                "served type",
-                type(app.get(key)).__name__,
-            )
-            if key in {"Changes", "Overview"}:
-                # Print only character classes and offsets, never feed content.
-                offset = next(
-                    (i for i, (a, b) in enumerate(zip(expected, actual)) if a != b),
-                    min(len(expected), len(actual)),
-                )
-                print(
-                    "First differing position",
-                    offset,
-                    "expected/served codepoints",
-                    [ord(c) for c in expected[offset : offset + 3]],
-                    [ord(c) for c in actual[offset : offset + 3]],
-                )
     config = app.get("Config")
     if not isinstance(config, list) or not config:
         diffs.append("Config missing")
@@ -129,18 +129,9 @@ def observe(root, feed, now):
         expected = attributes([field.attrib for field in root.findall("Config")])
         if served != expected:
             diffs.append("Config")
-            changed = {
-                k: sum(a[i] != b[i] for a, b in zip(expected, served))
-                for i, k in enumerate(ATTRS)
-            }
-            print(
-                "Configuration counts",
-                len(expected),
-                len(served),
-                "differences",
-                changed,
-            )
-    return "Fields differ — " + ", ".join(diffs) if diffs else "Matched"
+    if diffs:
+        return "Fields differ — " + ", ".join(diffs)
+    return "Matched" if "Changes" in app else "Matched except Changes omitted"
 
 
 def main():
@@ -177,6 +168,19 @@ def main():
             status = observe(root, feed, time.time()) if feed else "Unavailable"
         except (TypeError, ValueError, KeyError, AttributeError):
             status = "Unrecognized feed format"
+        if status == "Matched except Changes omitted":
+            try:
+                verified = linked_xml_matches(path, root)
+            except (ValueError, OSError):
+                verified = False
+            if verified:
+                status = (
+                    "Listing matched. Changes verified in linked XML only"
+                    if channel == "Primary"
+                    else "CA backup matched. Changes verified in linked XML only"
+                )
+            else:
+                status = "Changes omitted. Linked XML unconfirmed"
         if status == "Matched" and channel != "Primary":
             status = "Matched on CA backup only"
         if status != "Matched":

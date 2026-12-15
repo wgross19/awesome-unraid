@@ -27,3 +27,12 @@ class ServedListing(unittest.TestCase):
         self.assertIn("Changes, Config", observe(self.root, self.feed, 100000))
         self.feed["applist"].append(self.app)
         self.assertIn("unique", observe(self.root, self.feed, 100000))
+
+    def test_missing_notes_are_not_claimed_as_served(self):
+        del self.app["Changes"]
+        self.app["Overview"] = self.app["Overview"].replace("<", "").replace(">", "")
+        self.assertEqual(
+            observe(self.root, self.feed, 100001), "Matched except Changes omitted"
+        )
+        self.app["Config"][0]["@attributes"]["Default"] = "other"
+        self.assertIn("Config", observe(self.root, self.feed, 100001))
