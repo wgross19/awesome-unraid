@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: wgross19/aio-fleet
-          ref: 6aadf86ea94a11d1d5c3080a67243dc507eb981f
+          ref: 16dedf7136b0679a5a3ab92052711e7d6119cb81
           path: .aio-fleet
 
       - name: Install aio-fleet
