@@ -14,6 +14,8 @@ Community Applications catalog for Unraid AIO application templates produced by 
 
 Stable records describe the last release with complete evidence. Held attempts remain separate. Unverified means the Factory has no qualifying public record for that entry. It makes no claim about the installed version. The dashboard checks both records daily and after catalog changes.
 
+The same report checks the [served CA feed](https://assets.ca.unraid.net/feed/applicationFeed.json). A match requires a single listing with the expected template URL, repository, help text, field definitions and change notes. A pending or unavailable result leaves distribution unconfirmed. Feed propagation is independent of image publication.
+
 Before updating a stateful app, save the template, protect your credentials and verify a restorable copy of all data. Check the app's release notes before rolling back. Older images may require a matching database backup.
 
 ## Ownership
