@@ -121,6 +121,14 @@ def report(manifest, reader=read):
                 fields = ["Evidence unavailable or invalid", "—", "—", "—"]
                 invalid = True
             rows.append("| " + " | ".join([name, kind] + fields) + " |")
+    rows.extend([
+        "",
+        "## Separate upgrade exercises",
+        "",
+        "[Read the startup measurements and recovery results]"
+        "(https://github.com/wgross19/awesome-unraid/blob/main/docs/image-observations.md). "
+        "These tests cover specific versions and settings. They cannot change a stable result.",
+    ])
     return "\n".join(rows) + "\n", invalid
 
 
