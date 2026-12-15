@@ -1,0 +1,29 @@
+name: Public reliability
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 11 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: wgross19/aio-fleet
+          ref: 16dedf7136b0679a5a3ab92052711e7d6119cb81
+          path: .aio-fleet
+          persist-credentials: false
+      - run: python3 -m pip install ./.aio-fleet
+      - run: python3 -m unittest discover -s scripts
+      - run: python3 scripts/reliability.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

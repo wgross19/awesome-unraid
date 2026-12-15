@@ -2,7 +2,19 @@
 
 Community Applications catalog for Unraid AIO application templates produced by the Unraid App Factory.
 
-This repository is bootstrapped as an empty catalog framework. It intentionally contains no copied application XML files, icons, screenshots, or app manifest entries.
+## Reliability
+
+[Open the public reliability runs](https://github.com/wgross19/awesome-unraid/actions/workflows/reliability.yml?query=branch%3Amain) and select the latest completed run to see the report in its summary. A successful reporting job means the dashboard ran. Read the individual application results below the job list.
+
+| Application | Setup and support | Release history |
+|---|---|---|
+| fastcrw-aio | [Installation](https://github.com/wgross19/fastcrw-aio#readme) | [Versions and notes](https://github.com/wgross19/fastcrw-aio/releases) |
+| gbrain-aio | [Installation](https://github.com/wgross19/gbrain-aio#readme) | [Versions and notes](https://github.com/wgross19/gbrain-aio/releases) |
+| honcho-aio | [Installation](https://github.com/wgross19/honcho-aio#readme) | [Versions and notes](https://github.com/wgross19/honcho-aio/releases) |
+
+Stable records describe the last release with complete evidence. Held attempts remain separate. Unverified means the Factory has no qualifying public record for that entry. It makes no claim about the installed version. The dashboard checks both records daily and after catalog changes.
+
+Before updating a stateful app, save the template, protect your credentials and verify a restorable copy of all data. Check the app's release notes before rolling back. Older images may require a matching database backup.
 
 ## Ownership
 
