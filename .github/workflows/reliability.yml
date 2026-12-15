@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           repository: wgross19/aio-fleet
-          ref: 16dedf7136b0679a5a3ab92052711e7d6119cb81
+          ref: a30a4614da648076e67ee4c335bd40a71810ad63
           path: .aio-fleet
           persist-credentials: false
       - run: python3 -m pip install ./.aio-fleet
@@ -27,3 +27,6 @@ jobs:
       - run: python3 scripts/reliability.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - name: Compare the served CA feed with this catalog
+        if: always()
+        run: python3 scripts/ca_feed.py
