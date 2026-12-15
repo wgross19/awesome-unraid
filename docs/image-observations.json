@@ -1,0 +1,255 @@
+[
+  {
+    "app": "fastcrw-aio",
+    "version": "v0.39.1-aio.1",
+    "arch": "amd64",
+    "workload": "fresh + 10 health requests, restart + 10 health requests",
+    "dataset": "empty",
+    "memory_limit_mib": 3072,
+    "cpu_limit": 2,
+    "minimum_established": false,
+    "dockerhub": "sha256:2893db5f215f8b8344a75a398ddc27d5798b7e58d3c126eaf7cc70737335d718",
+    "ghcr": "sha256:2893db5f215f8b8344a75a398ddc27d5798b7e58d3c126eaf7cc70737335d718",
+    "matched": true,
+    "image_bytes": 296103471,
+    "install": {
+      "ready_seconds": 0.09,
+      "peak_memory_bytes": 12615680,
+      "cpu_usec": 535264,
+      "data_bytes": 20480
+    },
+    "restart": {
+      "ready_seconds": 0.1,
+      "peak_memory_bytes": 12054528,
+      "cpu_usec": 538759,
+      "data_bytes": 20480
+    },
+    "url": "https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344391657",
+    "finished_at": "2026-12-15T07:21:06Z"
+  },
+  {
+    "app": "fastcrw-aio",
+    "version": "v0.37.2-aio.1",
+    "arch": "amd64",
+    "workload": "fresh + 10 health requests, restart + 10 health requests",
+    "dataset": "empty",
+    "memory_limit_mib": 3072,
+    "cpu_limit": 2,
+    "minimum_established": false,
+    "dockerhub": "sha256:d2b631eb17ad13a2a09bd31200c323498400ed8570700dbad4ebbf684f108e0c",
+    "ghcr": "sha256:d2b631eb17ad13a2a09bd31200c323498400ed8570700dbad4ebbf684f108e0c",
+    "matched": true,
+    "image_bytes": 295030167,
+    "install": {
+      "ready_seconds": 0.09,
+      "peak_memory_bytes": 12439552,
+      "cpu_usec": 530287,
+      "data_bytes": 20480
+    },
+    "restart": {
+      "ready_seconds": 0.09,
+      "peak_memory_bytes": 11948032,
+      "cpu_usec": 545996,
+      "data_bytes": 20480
+    },
+    "url": "https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344391657",
+    "finished_at": "2026-12-15T07:21:06Z"
+  },
+  {
+    "app": "gbrain-aio",
+    "version": "v0.60.764.0-aio.1",
+    "arch": "amd64",
+    "workload": "fresh + 10 health requests, restart + 10 health requests",
+    "dataset": "empty",
+    "memory_limit_mib": 3072,
+    "cpu_limit": 2,
+    "minimum_established": false,
+    "dockerhub": "sha256:5b7c66558dbae87cc74940aaf04c08aab6fe0603eacb9355f3bd1d2e67c619b3",
+    "ghcr": "sha256:5b7c66558dbae87cc74940aaf04c08aab6fe0603eacb9355f3bd1d2e67c619b3",
+    "matched": true,
+    "image_bytes": 1299657433,
+    "install": {
+      "ready_seconds": 9.29,
+      "peak_memory_bytes": 770826240,
+      "cpu_usec": 10708308,
+      "data_bytes": 101879808
+    },
+    "restart": {
+      "ready_seconds": 6.18,
+      "peak_memory_bytes": 521502720,
+      "cpu_usec": 5574180,
+      "data_bytes": 107462656
+    },
+    "url": "https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392205",
+    "finished_at": "2026-12-15T07:22:11Z"
+  },
+  {
+    "app": "gbrain-aio",
+    "version": "v0.60.607.0-aio.1",
+    "arch": "amd64",
+    "workload": "fresh + 10 health requests, restart + 10 health requests",
+    "dataset": "empty",
+    "memory_limit_mib": 3072,
+    "cpu_limit": 2,
+    "minimum_established": false,
+    "dockerhub": "sha256:5e0cd5de45f4dfeb5a97ac8c571f619400712a92545164282b733be82177adc8",
+    "ghcr": "sha256:5e0cd5de45f4dfeb5a97ac8c571f619400712a92545164282b733be82177adc8",
+    "matched": true,
+    "image_bytes": 1212679806,
+    "install": {
+      "ready_seconds": 6.19,
+      "peak_memory_bytes": 704409600,
+      "cpu_usec": 9609339,
+      "data_bytes": 97206272
+    },
+    "restart": {
+      "ready_seconds": 6.18,
+      "peak_memory_bytes": 488775680,
+      "cpu_usec": 5258332,
+      "data_bytes": 102711296
+    },
+    "url": "https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392205",
+    "finished_at": "2026-12-15T07:22:11Z"
+  },
+  {
+    "app": "gbrain-aio",
+    "version": "v0.60.764.0-aio.1",
+    "arch": "arm64",
+    "workload": "fresh + 10 health requests, restart + 10 health requests",
+    "dataset": "empty",
+    "memory_limit_mib": 3072,
+    "cpu_limit": 2,
+    "minimum_established": false,
+    "dockerhub": "sha256:eabfa5493c82140704377b41f3afcc91cb9795796a71cf51d932771955906912",
+    "ghcr": "sha256:eabfa5493c82140704377b41f3afcc91cb9795796a71cf51d932771955906912",
+    "matched": true,
+    "image_bytes": 1328153867,
+    "install": {
+      "ready_seconds": 9.26,
+      "peak_memory_bytes": 774324224,
+      "cpu_usec": 12722089,
+      "data_bytes": 101871616
+    },
+    "restart": {
+      "ready_seconds": 6.19,
+      "peak_memory_bytes": 531537920,
+      "cpu_usec": 6476309,
+      "data_bytes": 107454464
+    },
+    "url": "https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392066",
+    "finished_at": "2026-12-15T07:25:53Z"
+  },
+  {
+    "app": "gbrain-aio",
+    "version": "v0.60.607.0-aio.1",
+    "arch": "arm64",
+    "workload": "fresh + 10 health requests, restart + 10 health requests",
+    "dataset": "empty",
+    "memory_limit_mib": 3072,
+    "cpu_limit": 2,
+    "minimum_established": false,
+    "dockerhub": "sha256:57d8a96b0debb48c5d05a6186006134b1f825dc2643217763ca7ac1fb12682f5",
+    "ghcr": "sha256:57d8a96b0debb48c5d05a6186006134b1f825dc2643217763ca7ac1fb12682f5",
+    "matched": true,
+    "image_bytes": 1239442223,
+    "signals": [
+      "exec format error",
+      "caddy"
+    ],
+    "oom": false,
+    "issue": "first boot / health check timed out",
+    "url": "https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392066",
+    "finished_at": "2026-12-15T07:25:53Z"
+  },
+  {
+    "app": "honcho-aio",
+    "version": "v3.3.0-aio.2",
+    "arch": "amd64",
+    "workload": "fresh + 10 health requests, restart + 10 health requests",
+    "dataset": "empty",
+    "memory_limit_mib": 3072,
+    "cpu_limit": 2,
+    "minimum_established": false,
+    "dockerhub": "sha256:2f17f85fdca917621f184232e3574985254ac40eb738acb9ded7a9c8483fb199",
+    "ghcr": "sha256:2f17f85fdca917621f184232e3574985254ac40eb738acb9ded7a9c8483fb199",
+    "matched": true,
+    "image_bytes": 915274834,
+    "signals": [
+      "traceback",
+      "failed",
+      "postgres",
+      "migration"
+    ],
+    "oom": false,
+    "issue": "first boot / health check timed out",
+    "url": "https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392263",
+    "finished_at": "2026-12-15T07:35:23Z"
+  },
+  {
+    "app": "honcho-aio",
+    "version": "v3.3.0-aio.1",
+    "arch": "amd64",
+    "workload": "fresh + 10 health requests, restart + 10 health requests",
+    "dataset": "empty",
+    "memory_limit_mib": 3072,
+    "cpu_limit": 2,
+    "minimum_established": false,
+    "dockerhub": "sha256:7674c4fe8b7802a41c89123ceb2873b9634b8cea411f66b37d5a49be9f06c844",
+    "ghcr": "sha256:7674c4fe8b7802a41c89123ceb2873b9634b8cea411f66b37d5a49be9f06c844",
+    "matched": true,
+    "image_bytes": 912617187,
+    "signals": [
+      "traceback",
+      "failed",
+      "embed",
+      "postgres",
+      "migration"
+    ],
+    "oom": false,
+    "issue": "first boot / health check timed out",
+    "url": "https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392263",
+    "finished_at": "2026-12-15T07:35:23Z"
+  },
+  {
+    "app": "honcho-aio",
+    "version": "v3.3.0-aio.2",
+    "arch": "arm64",
+    "workload": "fresh + 10 health requests, restart + 10 health requests",
+    "dataset": "empty",
+    "memory_limit_mib": 3072,
+    "cpu_limit": 2,
+    "minimum_established": false,
+    "dockerhub": "sha256:615af2b7aa219ae8128eb6996626f9b626af478fa3679b1b878757b980b8fa53",
+    "ghcr": "sha256:615af2b7aa219ae8128eb6996626f9b626af478fa3679b1b878757b980b8fa53",
+    "matched": true,
+    "image_bytes": 924097640,
+    "signals": [
+      "failed"
+    ],
+    "oom": false,
+    "issue": "first boot / health check timed out",
+    "url": "https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392145",
+    "finished_at": "2026-12-15T07:28:25Z"
+  },
+  {
+    "app": "honcho-aio",
+    "version": "v3.3.0-aio.1",
+    "arch": "arm64",
+    "workload": "fresh + 10 health requests, restart + 10 health requests",
+    "dataset": "empty",
+    "memory_limit_mib": 3072,
+    "cpu_limit": 2,
+    "minimum_established": false,
+    "dockerhub": "sha256:83c3e43cc79ef5f61e31260af4741255d9d884fcde7b5bb589f5de780a19c997",
+    "ghcr": "sha256:83c3e43cc79ef5f61e31260af4741255d9d884fcde7b5bb589f5de780a19c997",
+    "matched": true,
+    "image_bytes": 916848134,
+    "signals": [
+      "exec format error"
+    ],
+    "oom": false,
+    "issue": "first boot / early exit",
+    "url": "https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392145",
+    "finished_at": "2026-12-15T07:28:25Z"
+  }
+]
