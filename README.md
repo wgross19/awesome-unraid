@@ -4,6 +4,8 @@ Community Applications catalog for Unraid AIO application templates produced by 
 
 ## Reliability
 
+[December 2026 startup and resource measurements](docs/image-observations.md) cover ten combinations of public image versions and CPU architectures. Review the upgrade cautions for GBrain and Honcho.
+
 [Open the public reliability runs](https://github.com/wgross19/awesome-unraid/actions/workflows/reliability.yml?query=branch%3Amain) and select the latest completed run to see the report in its summary. A successful reporting job means the dashboard ran. Read the individual application results below the job list.
 
 | Application | Setup and support | Release history |
