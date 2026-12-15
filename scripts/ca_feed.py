@@ -4,6 +4,7 @@ import hashlib
 import html
 import json
 import os
+import re
 import time
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -50,7 +51,7 @@ def fetch(url=FEED):
 def clean(value):
     if not isinstance(value, str):
         return ""
-    return " ".join(html.unescape(value).split())
+    return " ".join(re.sub(r"<br\s*/?>", " ", html.unescape(value), flags=re.I).split())
 
 
 def attributes(fields):
@@ -97,6 +98,29 @@ def observe(root, feed, now):
             actual = actual.removesuffix(":latest")
         if not expected or expected != actual:
             diffs.append(key)
+            print(
+                "Comparison",
+                key,
+                "expected length",
+                len(expected),
+                "served length",
+                len(actual),
+                "served type",
+                type(app.get(key)).__name__,
+            )
+            if key in {"Changes", "Overview"}:
+                # Print only character classes and offsets, never feed content.
+                offset = next(
+                    (i for i, (a, b) in enumerate(zip(expected, actual)) if a != b),
+                    min(len(expected), len(actual)),
+                )
+                print(
+                    "First differing position",
+                    offset,
+                    "expected/served codepoints",
+                    [ord(c) for c in expected[offset : offset + 3]],
+                    [ord(c) for c in actual[offset : offset + 3]],
+                )
     config = app.get("Config")
     if not isinstance(config, list) or not config:
         diffs.append("Config missing")
@@ -105,7 +129,18 @@ def observe(root, feed, now):
         expected = attributes([field.attrib for field in root.findall("Config")])
         if served != expected:
             diffs.append("Config")
-    return "Pending comparison of " + ", ".join(diffs) if diffs else "Matched"
+            changed = {
+                k: sum(a[i] != b[i] for a, b in zip(expected, served))
+                for i, k in enumerate(ATTRS)
+            }
+            print(
+                "Configuration counts",
+                len(expected),
+                len(served),
+                "differences",
+                changed,
+            )
+    return "Fields differ — " + ", ".join(diffs) if diffs else "Matched"
 
 
 def main():
