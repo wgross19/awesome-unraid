@@ -6,11 +6,14 @@ import json
 import os
 import time
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 from defusedxml import ElementTree as ET
 
 FEED = "https://assets.ca.unraid.net/feed/applicationFeed.json"
+MIRROR = (
+    "https://raw.githubusercontent.com/Squidly271/AppFeed/master/applicationFeed.json"
+)
 MAX_BYTES = 128 * 1024 * 1024
 ATTRS = (
     "Type",
@@ -25,9 +28,18 @@ ATTRS = (
 )
 
 
-def fetch():
-    with urlopen(FEED, timeout=75) as response:
-        if response.geturl() != FEED:
+def fetch(url=FEED):
+    with urlopen(
+        Request(
+            url,
+            headers={
+                "User-Agent": "wgross19/awesome-unraid CA catalog checker",
+                "Accept": "application/json",
+            },
+        ),
+        timeout=75,
+    ) as response:
+        if response.geturl() != url:
             raise ValueError("Unexpected feed redirect")
         data = response.read(MAX_BYTES + 1)
     if len(data) > MAX_BYTES:
@@ -106,17 +118,32 @@ def main():
         "| Template | Served feed | Catalog SHA-256 |",
         "|---|---|---|",
     ]
-    try:
-        feed = fetch()
-    except (OSError, ValueError) as exc:
-        print("::warning::CA feed unavailable (" + type(exc).__name__ + ")")
-        feed = None
+    feed = None
+    channel = "Unavailable"
+    for label, endpoint in [("Primary", FEED), ("CA backup", MIRROR)]:
+        try:
+            response = fetch(endpoint)
+            if not isinstance(response, dict) or not response.get("applist"):
+                raise ValueError("Invalid response")
+            feed = response
+            channel = label
+            break
+        except (OSError, ValueError) as exc:
+            print(
+                f"::warning::{label} feed unavailable ({type(exc).__name__} {getattr(exc, 'code', '')})"
+            )
+    lines.insert(
+        2,
+        f"Observed feed — {channel}. A backup match leaves primary distribution unconfirmed.\n",
+    )
     for path in paths:
         root = ET.parse(path).getroot()
         try:
             status = observe(root, feed, time.time()) if feed else "Unavailable"
         except (TypeError, ValueError, KeyError, AttributeError):
             status = "Unrecognized feed format"
+        if status == "Matched" and channel != "Primary":
+            status = "Matched on CA backup only"
         if status != "Matched":
             print(f"::warning::{path.name} / {status}")
         lines.append(
