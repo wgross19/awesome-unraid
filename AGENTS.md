@@ -32,6 +32,13 @@ This repository is the central Unraid catalog for the broader AIO portfolio.
 - Support links should point to the intended public support destination.
 - Icons and XML assets should remain in sync with the catalog README and docs.
 
+## Before merging a catalog change
+
+- Verify the source revision, exact public image on each supported architecture and corresponding [release route](https://github.com/wgross19/aio-fleet/blob/main/production.json). Do not copy fields ahead of a compatible image.
+- Compare every effective v2 `Config` target, required flag, default, mode, protocol and secret mask. A legacy volume declaration cannot prove a v2 path exists. Check the source README, upgrade and rollback instructions, and links from the [catalog](README.md).
+- Require `validate-catalog` on the actual PR head. After merge, check the [primary listing](https://assets.ca.unraid.net/feed/applicationFeed.json), linked XML and assets separately. A successful reporting job or backup-feed match cannot establish delivery.
+- Keep [historical measurements](docs/image-observations.md) scoped to the tested images, platforms and fixtures. Record later evidence separately. Never publish actual saved templates, secrets, private hosts or user data.
+
 ## Community Apps expectations
 
 - Maintain CA-readiness as a first-class concern.

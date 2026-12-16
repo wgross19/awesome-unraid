@@ -1,19 +1,31 @@
 # Public image observations
 
+For an existing installation, read the [application update and recovery guides](../README.md#installing-or-updating). Match your image digest, platform, saved settings and storage to the evidence. A passing fixture alone cannot establish that the next image is safe for your data.
+
+## December 16 follow-up
+
+- [FastCRW saved settings](https://github.com/wgross19/aio-fleet/actions/runs/49691916235) covered five XML revisions in two field groups on AMD64, including the v0.49.3 and v0.56.2 source pins, custom port mappings, two API keys and refusal of unsupported engine lists. Check both storage targets before recreating a container.
+- [GBrain storage replay](https://github.com/wgross19/aio-fleet/actions/runs/49682159966) covered twelve revisions in six groups on AMD64 and ARM64. [Interrupted schema upgrades](https://github.com/wgross19/aio-fleet/actions/runs/49693781280) exercised a populated schema 343 backup and targets 350 and 351. Retain the original writer identity. Reading a document cannot establish that writes work.
+- [Honcho migration tests](https://github.com/wgross19/aio-fleet/actions/runs/49684896949) exercised six interruption points between 3.7.0 and 3.8.1 on both architectures with a test provider and separate recovery. The six historical template revisions have one field set. Keep the original signing key. This exercise cannot certify every public 3.3.0 starting image.
+
+These are isolated tests. They do not establish that a specific image has been promoted, that an older ARM64 binary is usable or that Unraid Docker Manager applied a new template to an existing container. The original measurements below retain their original scope.
+
+## December 15 public image baseline
+
 On December 15, 2026, [Fleet checked the previous two public versions](https://github.com/wgross19/aio-fleet/actions/runs/49487100356) of each app on its advertised CPU architectures. Docker Hub and GHCR returned the same platform digest for all ten combinations. Five combinations passed the startup and restart exercise. The other five need investigation before they can serve as upgrade baselines.
 
-| App | Release and test log | CPU | Result | Ready after start / restart (s) | Peak memory (MiB) | Image (MiB) | Data (MiB) |
-|---|---|---|---|---|---|---|---|
-| fastcrw-aio | [v0.39.1-aio.1](https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344391657) | amd64 | Ready twice | 0.09 / 0.10 | 12.0 | 282.4 | 0.02 |
-| fastcrw-aio | [v0.37.2-aio.1](https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344391657) | amd64 | Ready twice | 0.09 / 0.09 | 11.9 | 281.4 | 0.02 |
-| gbrain-aio | [v0.60.764.0-aio.1](https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392205) | amd64 | Ready twice | 9.29 / 6.18 | 735.1 | 1239.4 | 102.48 |
-| gbrain-aio | [v0.60.607.0-aio.1](https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392205) | amd64 | Ready twice | 6.19 / 6.18 | 671.8 | 1156.5 | 97.95 |
-| gbrain-aio | [v0.60.764.0-aio.1](https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392066) | arm64 | Ready twice | 9.26 / 6.19 | 738.5 | 1266.6 | 102.48 |
-| gbrain-aio | [v0.60.607.0-aio.1](https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392066) | arm64 | Timed out | — | — | — | — |
-| honcho-aio | [v3.3.0-aio.2](https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392263) | amd64 | Timed out | — | — | — | — |
-| honcho-aio | [v3.3.0-aio.1](https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392263) | amd64 | Timed out | — | — | — | — |
-| honcho-aio | [v3.3.0-aio.2](https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392145) | arm64 | Timed out | — | — | — | — |
-| honcho-aio | [v3.3.0-aio.1](https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392145) | arm64 | Exited early | — | — | — | — |
+| App         | Release and test log                                                                                 | CPU   | Result       | Ready after start / restart (s) | Peak memory (MiB) | Image (MiB) | Data (MiB) |
+| ----------- | ---------------------------------------------------------------------------------------------------- | ----- | ------------ | ------------------------------- | ----------------- | ----------- | ---------- |
+| fastcrw-aio | [v0.39.1-aio.1](https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344391657)     | amd64 | Ready twice  | 0.09 / 0.10                     | 12.0              | 282.4       | 0.02       |
+| fastcrw-aio | [v0.37.2-aio.1](https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344391657)     | amd64 | Ready twice  | 0.09 / 0.09                     | 11.9              | 281.4       | 0.02       |
+| gbrain-aio  | [v0.60.764.0-aio.1](https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392205) | amd64 | Ready twice  | 9.29 / 6.18                     | 735.1             | 1239.4      | 102.48     |
+| gbrain-aio  | [v0.60.607.0-aio.1](https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392205) | amd64 | Ready twice  | 6.19 / 6.18                     | 671.8             | 1156.5      | 97.95      |
+| gbrain-aio  | [v0.60.764.0-aio.1](https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392066) | arm64 | Ready twice  | 9.26 / 6.19                     | 738.5             | 1266.6      | 102.48     |
+| gbrain-aio  | [v0.60.607.0-aio.1](https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392066) | arm64 | Timed out    | —                               | —                 | —           | —          |
+| honcho-aio  | [v3.3.0-aio.2](https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392263)      | amd64 | Timed out    | —                               | —                 | —           | —          |
+| honcho-aio  | [v3.3.0-aio.1](https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392263)      | amd64 | Timed out    | —                               | —                 | —           | —          |
+| honcho-aio  | [v3.3.0-aio.2](https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392145)      | arm64 | Timed out    | —                               | —                 | —           | —          |
+| honcho-aio  | [v3.3.0-aio.1](https://github.com/wgross19/aio-fleet/actions/runs/49487100356/job/152344392145)      | arm64 | Exited early | —                               | —                 | —           | —          |
 
 ## What the test measured
 
@@ -37,7 +49,7 @@ These exercises used disposable data on GitHub runners. Each result covers the n
 
 The [amd64 exercise](https://github.com/wgross19/aio-fleet/actions/runs/49492976074/job/152363940751) built [CRW v0.56.2](https://github.com/fastcrw/crw/commit/4e624aaf972db2d467256a01da4a3d31b17bbd38) with [this wrapper](https://github.com/wgross19/fastcrw-aio/commit/89dea8e1d57a100b2541d9cbc428be0bb958dc11). It reused one local image for an empty install and replacements of both versions in the table. It verified a controlled search response, text generated by JavaScript and files retained through recreation in both mounted directories. The fixture used CRW's test-only local address setting on an internal network. Keep private-network access protections enabled in production.
 
-With two CPUs and a 3 GiB limit, the largest observed memory peak across six short workloads was 19.6 MiB. Each workload used a single local article and one search result. This does not establish RAM requirements for concurrent real sites or large documents. Legacy configurations without explicit volume mappings remain unverified.
+With two CPUs and a 3 GiB limit, the largest observed memory peak across six short workloads was 19.6 MiB. Each workload used a single local article and one search result. This does not establish RAM requirements for concurrent real sites or large documents. This particular run used mounted directories. It did not establish migration of anonymous Docker volumes.
 
 ### Honcho
 
@@ -45,19 +57,18 @@ The [native arm64 suite](https://github.com/wgross19/aio-fleet/actions/runs/4949
 
 [Follow-up on network conditions](https://github.com/wgross19/aio-fleet/actions/runs/49495682144) used the same two CPU and 3 GiB limits. The readiness deadline was 120 seconds with four-second polling.
 
-| Version | CPU | Normal bridge | Internal bridge | No external interface |
-|---|---|---|---|---|
-| v3.3.0-aio.2 | amd64 | Ready in 16.4 s | Timed out | Timed out |
-| v3.3.0-aio.2 | arm64 | Ready in 12.2 s | Timed out | Timed out |
-| v3.3.0-aio.1 | amd64 | Ready in 16.4 s | Timed out | Timed out |
-| v3.3.0-aio.1 | arm64 | Executable-format error | Not repeated | Not repeated |
+| Version      | CPU   | Normal bridge           | Internal bridge | No external interface |
+| ------------ | ----- | ----------------------- | --------------- | --------------------- |
+| v3.3.0-aio.2 | amd64 | Ready in 16.4 s         | Timed out       | Timed out             |
+| v3.3.0-aio.2 | arm64 | Ready in 12.2 s         | Timed out       | Timed out             |
+| v3.3.0-aio.1 | amd64 | Ready in 16.4 s         | Timed out       | Timed out             |
+| v3.3.0-aio.1 | arm64 | Executable-format error | Not repeated    | Not repeated          |
 
 The timed-out runs showed DNS and download errors. For a first boot on a restricted network, check the logs and verify outbound access with your network administrator. The older ARM64 binary failed even on the normal bridge. Changing network settings cannot repair it.
 
 ### GBrain
 
 An initial packaged recovery exercise uncovered two live Unix sockets during backup. With [the updated helper](https://github.com/wgross19/aio-fleet/pull/35), the [successful rerun](https://github.com/wgross19/aio-fleet/actions/runs/49493788903/job/152366626933) compared the restored document and password file, started an isolated copy of the PostgreSQL cluster and confirmed a new write survived restart while the original database stayed unchanged. The test used split storage. It did not query a live user's brain or verify all historical mounts.
-
 
 The [amd64 app check](https://github.com/wgross19/aio-fleet/actions/runs/49494678629/job/152369808773) also passed all 14 integration cases. Its nested release suite ran 71 checks, including both ownership scenarios. This covers the [merged wrapper](https://github.com/wgross19/gbrain-aio/commit/37319e9f87f172fed1b14826dd6de0de178db9e8) at its tested pins.
 
