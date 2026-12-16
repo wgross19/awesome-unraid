@@ -1,6 +1,6 @@
 # Awesome Unraid Docs
 
-This docs folder is intentionally lightweight.
+Start with [installation, updates and rollback](../README.md#installing-or-updating). Review the [public image observations](image-observations.md) for the tested versions and limits. See [contributing](../CONTRIBUTING.md) for catalog and feed checks.
 
 Use this repo for:
 
