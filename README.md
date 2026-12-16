@@ -16,7 +16,7 @@ If you use FastCRW, check for anonymous Docker volumes before replacing the cont
 
 ## Reliability
 
-The [public startup baseline](docs/image-observations.md#december-15-public-image-baseline) covers ten image and CPU combinations. The [later upgrade trial](docs/image-observations.md#native-upgrade-trial) checked thirteen starting combinations including two manual shipments. Eleven exercised replacement from a working image. Two older ARM64 images required special recovery tests. Match your version, CPU and storage to the evidence before updating.
+The [proposed image tests](docs/image-observations.md#proposed-image-upgrades) covered nine starting images across 15 image and CPU combinations. Twelve began with working applications. Three older ARM64 images needed recovery tests. Check the platform, digest and storage layout before choosing an update or rollback image. The [earlier upgrade trial](docs/image-observations.md#native-upgrade-trial) and [public startup measurements](docs/image-observations.md#december-15-public-image-baseline) describe separate test runs.
 
 [Open the public reliability runs](https://github.com/wgross19/awesome-unraid/actions/workflows/reliability.yml?query=branch%3Amain) and select the latest completed run to see the report in its summary. A successful reporting job means the dashboard ran. Read the individual application results below the job list.
 
