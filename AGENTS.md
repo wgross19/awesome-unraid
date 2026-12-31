@@ -44,3 +44,7 @@ This repository is the central Unraid catalog for the broader AIO portfolio.
 - Maintain CA-readiness as a first-class concern.
 - Keep repository content suitable for public review and moderation.
 - Do not assume private operational context or unpublished internal tooling.
+
+## Delivery after merge
+
+Preserve both first-attempt validator runs. A lagging primary timestamp leaves the release open. Fleet must recheck served XML and icon bytes, configuration and public delivery at closure. The legacy reliability report expects public-release.yml and separate evidence files. Treat missing receipts as unverified. Do not synthesize them.
