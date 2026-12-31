@@ -48,3 +48,11 @@ This repository is the central Unraid catalog for the broader AIO portfolio.
 ## Delivery after merge
 
 Preserve both first-attempt validator runs. A lagging primary timestamp leaves the release open. Fleet must recheck served XML and icon bytes, configuration and public delivery at closure. The legacy reliability report expects public-release.yml and separate evidence files. Treat missing receipts as unverified. Do not synthesize them.
+
+## Code Review Rules
+
+Report concrete regressions introduced by the diff. Point to the changed line, describe the affected scenario and explain the impact. Distinguish repository evidence from live Unraid testing.
+
+- Flag catalog changes that direct installs to the wrong image or require features absent from a published architecture. Match the app’s released XML and public image before advertising new fields.
+- Compare effective v2 `Config` entries with the prior saved interface. Flag lost persistence, changed mount modes, ignored custom ports or exposed secret defaults. A legacy volume declaration alone cannot provide a v2 mapping.
+- Check that template, icon and support links resolve to the intended public app. Flag claims of Community Applications delivery based solely on a merge, backup feed or reporting job. Verify the primary listing and served assets separately.
